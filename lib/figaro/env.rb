@@ -38,8 +38,8 @@ module Figaro
     end
 
     def get_value(key)
-      _, value = ::ENV.detect { |k, _| k.downcase == key }
-      value
+      @env_lowercase ||= ::ENV.each_with_object({}) { |(k, v), h| h[k.downcase] = v }
+      @env_lowercase[key]
     end
   end
 end
